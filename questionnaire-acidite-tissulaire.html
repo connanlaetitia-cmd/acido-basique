@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire Acidité Tissulaire — Essencielement Naturopathie</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal-dark:#1a6b6b;--teal-mid:#2a8a8a;--teal-light:#4aafaf;--teal-pale:#d4eaea;--gold:#c9a227;--gold-light:#e8c96a;--cream:#f2ede4;--cream-dark:#e8e1d4;--white:#ffffff;--text-dark:#1a2020;--text-mid:#3a5050;--text-light:#6a8888;--border:rgba(26,107,107,0.15);--border-gold:rgba(201,162,39,0.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;line-height:1.6}
+.site-header{background:var(--teal-dark);padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--cream);letter-spacing:0.03em}
+.logo-sub{font-size:11px;color:rgba(242,237,228,0.6);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px}
+.hero{background:var(--teal-dark);padding:3rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(201,162,39,0.15);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(201,162,39,0.1);pointer-events:none}
+.hero-tag{display:inline-block;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-light);margin-bottom:1rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,42px);font-weight:500;color:var(--white);line-height:1.2;margin-bottom:1rem}
+.hero h1 em{font-style:italic;color:var(--gold-light)}
+.hero-desc{max-width:560px;margin:0 auto;font-size:14px;color:rgba(242,237,228,0.75);line-height:1.7}
+.hero-line{width:40px;height:1px;background:var(--gold);margin:1.5rem auto}
+.progress-wrap{background:var(--teal-dark);padding:0 2rem 1.5rem}
+.progress-bar-track{height:3px;background:rgba(255,255,255,0.1);border-radius:2px;max-width:700px;margin:0 auto}
+.progress-bar-fill{height:100%;background:var(--gold);border-radius:2px;width:0%;transition:width 0.4s ease}
+.main{max-width:700px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.section-label{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal-mid);margin:2rem 0 0.75rem;padding-left:2px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:0.5px;background:var(--border)}
+.question-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:10px;cursor:pointer;transition:all 0.2s ease;user-select:none}
+.question-card:hover{border-color:var(--teal-mid);box-shadow:0 2px 12px rgba(26,107,107,0.08)}
+.question-card.selected{border-color:var(--teal-mid);background:rgba(26,107,107,0.04)}
+.question-card.selected .q-checkbox{background:var(--teal-dark);border-color:var(--teal-dark)}
+.question-card.selected .q-checkbox::after{opacity:1}
+.question-card.selected .q-title{color:var(--teal-dark)}
+.q-row{display:flex;gap:14px;align-items:flex-start}
+.q-checkbox{width:22px;height:22px;min-width:22px;border-radius:6px;border:1.5px solid var(--border);background:var(--cream);position:relative;margin-top:1px;transition:all 0.2s;pointer-events:none}
+.q-checkbox::after{content:'';position:absolute;left:6px;top:3px;width:6px;height:10px;border-right:2px solid var(--white);border-bottom:2px solid var(--white);transform:rotate(45deg);opacity:0;transition:opacity 0.15s}
+.q-content{flex:1;pointer-events:none}
+.q-num-title{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.q-num{font-size:11px;font-weight:500;color:var(--text-light);min-width:20px}
+.q-title{font-size:14px;font-weight:500;color:var(--text-dark);line-height:1.4}
+.q-detail{font-size:13px;color:var(--text-light);line-height:1.6;margin-left:28px}
+.q-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;margin-bottom:5px;margin-left:28px;letter-spacing:0.04em}
+.q-tag.optional{background:rgba(201,162,39,0.12);color:#8a6b10;border:0.5px solid rgba(201,162,39,0.3)}
+.result-wrap{margin-top:2.5rem}
+.result-card{background:var(--teal-dark);border-radius:16px;padding:2rem;color:var(--white);position:relative;overflow:hidden}
+.result-card::before{content:'';position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(201,162,39,0.2);pointer-events:none}
+.result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.result-label-small{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(242,237,228,0.55);margin-bottom:4px}
+.result-score-big{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:500;color:var(--white);line-height:1}
+.result-score-total{font-size:20px;color:rgba(242,237,228,0.5)}
+.result-level-badge{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;letter-spacing:0.04em;border:1px solid;white-space:nowrap}
+.level-0{border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.6)}
+.level-1{border-color:#5DCAA5;color:#5DCAA5}
+.level-2{border-color:var(--gold-light);color:var(--gold-light)}
+.level-3{border-color:#EF9F27;color:#EF9F27}
+.level-4{border-color:#F09595;color:#F09595}
+.result-bar-track{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:1.25rem;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:2px;transition:width 0.5s ease,background 0.5s ease;width:0%;background:var(--gold)}
+.result-msg{font-size:14px;color:rgba(242,237,228,0.85);line-height:1.7}
+.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.5rem}
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;padding:9px 18px;border-radius:8px;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-weight:400}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.8)}
+.btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.4)}
+.btn-gold{background:var(--gold);border:1px solid var(--gold);color:var(--white)}
+.btn-gold:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.btn-reset-outer{background:transparent;border:1px solid var(--border);color:var(--text-light);margin-top:1rem;display:inline-flex;align-items:center;gap:7px;font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 14px;border-radius:8px;cursor:pointer;transition:all 0.2s}
+.btn-reset-outer:hover{border-color:var(--teal-mid);color:var(--teal-dark)}
+.rdv-card{margin-top:1.25rem;background:var(--white);border:1px solid var(--border-gold);border-radius:12px;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start}
+.rdv-icon{width:40px;height:40px;min-width:40px;border-radius:50%;background:rgba(201,162,39,0.1);display:flex;align-items:center;justify-content:center}
+.rdv-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--teal-dark);margin-bottom:4px}
+.rdv-text{font-size:13px;color:var(--text-light);line-height:1.6;margin-bottom:10px}
+.rdv-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--teal-dark);text-decoration:none;border-bottom:1px solid var(--teal-pale);padding-bottom:1px;transition:border-color 0.2s}
+.rdv-link:hover{border-color:var(--teal-dark)}
+.disclaimer{margin-top:2rem;padding:1.25rem;background:var(--cream-dark);border-radius:10px;font-size:12px;color:var(--text-light);line-height:1.7;border-left:3px solid var(--teal-light)}
+.disclaimer strong{color:var(--text-mid);font-weight:500}
+.site-footer{background:var(--teal-dark);padding:1.5rem 2rem;text-align:center;margin-top:3rem}
+.footer-text{font-size:12px;color:rgba(242,237,228,0.45)}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:14px;color:rgba(242,237,228,0.7);margin-bottom:4px}
+@media print{.site-header,.site-footer,.actions-row,.btn-reset-outer,.rdv-card{display:none !important}body{background:white}.result-card{background:var(--teal-dark) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:520px){.hero{padding:2rem 1.25rem 3rem}.main{padding:1.5rem 1rem 3rem}.result-score-big{font-size:40px}.site-header{padding:1rem 1.25rem}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <img src="data:image/png;base64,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" alt="Essencielement Naturopathie" style="height:72px;width:auto;">
+    <div>
+      <div class="logo-text">Essencielement Naturopathie</div>
+      <div class="logo-sub">Laetitia Connan &middot; Naturopathe</div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">D&apos;apr&egrave;s les travaux du Pr Philippe Humbert</div>
+  <h1>Questionnaire <em>Terrain</em><br>Acidit&eacute; Tissulaire</h1>
+  <div class="hero-line"></div>
+  <p class="hero-desc">16 questions cliniques pour &eacute;valuer les signaux d&apos;un terrain acide. Cliquez sur chaque affirmation qui vous correspond, en pensant &agrave; votre ressenti habituel ces derni&egrave;res semaines.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+</div>
+
+<main class="main">
+
+<div class="section-label">&Eacute;nergie &amp; r&eacute;cup&eacute;ration</div>
+
+<div class="question-card" id="q1">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-1"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">01</span><span class="q-title">Fatigue persistante au r&eacute;veil</span></div>
+      <div class="q-detail">Je me sens fatigу(e) m&ecirc;me apr&egrave;s une nuit suffisante, avec une &eacute;nergie qui met du temps &agrave; monter le matin. La r&eacute;cup&eacute;ration apr&egrave;s un effort physique est longue ou difficile.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q2">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-2"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">02</span><span class="q-title">Coups de fatigue dans l&apos;apr&egrave;s-midi</span></div>
+      <div class="q-detail">Chute d&apos;&eacute;nergie marqu&eacute;e vers 14h&ndash;16h, difficult&eacute; &agrave; maintenir la concentration en fin de journ&eacute;e, sensation de lassitude g&eacute;n&eacute;rale difficile &agrave; expliquer.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Muscles &amp; articulations</div>
+
+<div class="question-card" id="q3">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-3"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">03</span><span class="q-title">Courbatures spontan&eacute;es ou douleurs musculaires</span></div>
+      <div class="q-detail">Douleurs musculaires sans effort particulier, muscles sensibles au toucher, crampes fr&eacute;quentes (mollets, pieds, mains) &mdash; signe d&apos;une saturation en acides organiques non &eacute;limin&eacute;s par les reins et les poumons.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q4">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-4"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">04</span><span class="q-title">Raideurs articulaires, surtout le matin</span></div>
+      <div class="q-detail">Articulations roides &agrave; la premi&egrave;re heure, douleurs lombaires ou cervicales chroniques, douleurs articulaires &eacute;ratiques changeant de localisation sans l&eacute;sion identifiable &agrave; l&apos;imagerie.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Terrain digestif</div>
+
+<div class="question-card" id="q5">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-5"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">05</span><span class="q-title">Br&ucirc;lures d&apos;estomac ou reflux acides</span></div>
+      <div class="q-detail">Remontées acides, br&ucirc;lures &oelig;sophagiennes, sensation de gorge brul&eacute;e ou aigreurs apr&egrave;s les repas. Paradoxalement, un exc&egrave;s d&apos;acidit&eacute; tissulaire peut coexister avec une hypochlorydie gastrique.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q6">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-6"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">06</span><span class="q-title">Ballonnements, gaz et transit irr&eacute;gulier</span></div>
+      <div class="q-detail">Ballonnements chroniques apr&egrave;s les repas, alternance diarr&eacute;e / constipation, lourdeurs digestives persistantes. La dysbiose associ&eacute;e produit des acides organiques qui aggravent le terrain acide.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Syst&egrave;me nerveux &amp; mental</div>
+
+<div class="question-card" id="q7">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-7"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">07</span><span class="q-title">Maux de t&ecirc;te r&eacute;currents ou migraines</span></div>
+      <div class="q-detail">C&eacute;phal&eacute;es fr&eacute;quentes, migraines p&eacute;riodiques ou brouillard mental (pens&eacute;e ralentie, difficult&eacute; de concentration). Le syst&egrave;me nerveux est particuli&egrave;rement sensible aux variations de pH intercellulaire.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q8">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-8"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">08</span><span class="q-title">Irritabilit&eacute;, anxi&eacute;t&eacute; ou hypersensibilit&eacute; au stress</span></div>
+      <div class="q-detail">Irritabilit&eacute; facilement d&eacute;clench&eacute;e, anxi&eacute;t&eacute; diffuse sans raison claire, sommeil agit&eacute; avec r&eacute;veils nocturnes. L&apos;acidose tissulaire chronique &eacute;puise les tampons min&eacute;raux (magn&eacute;sium, calcium) essentiels &agrave; l&apos;&eacute;quilibre nerveux.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Peau, cheveux &amp; ongles</div>
+
+<div class="question-card" id="q9">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-9"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">09</span><span class="q-title">Peau terne, s&egrave;che ou manifestations cutan&eacute;es</span></div>
+      <div class="q-detail">Teint gris ou terne malgr&eacute; une bonne hydratation, eczéma, acn&eacute;, rougeurs ou d&eacute;mangeaisons r&eacute;sistantes aux traitements classiques. La peau est un &eacute;monctoirе de secours que le terrain acide sollicite en exc&egrave;s.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q10">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-10"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">10</span><span class="q-title">Ongles cassants, cheveux ternes ou chute</span></div>
+      <div class="q-detail">Ongles fragiles, striés ou &agrave; croissance lente, cheveux qui tombent davantage ou manquent d&apos;&eacute;clat, aph&egrave;s buccaux r&eacute;currents. Ces signes t&eacute;moignent d&apos;un appauvrissement min&eacute;ral secondaire &agrave; la neutralisation des acides.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Circulation &amp; r&eacute;tention</div>
+
+<div class="question-card" id="q11">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-11"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">11</span><span class="q-title">Gonflements, r&eacute;tention d&apos;eau ou jambes lourdes</span></div>
+      <div class="q-detail">&OElig;d&egrave;mes des membres inf&eacute;rieurs, visage bouffi au r&eacute;veil, sensation de jambes lourdes en fin de journ&eacute;e. L&apos;acidose favorise la r&eacute;tention hydrique par perturbation de la pression osmotique des tissus conjonctifs.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Alimentation acidifiante</div>
+
+<div class="question-card" id="q12">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-12"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">12</span><span class="q-title">Consommation &eacute;lev&eacute;e de prot&eacute;ines animales et sucres</span></div>
+      <div class="q-detail">Viandes, charcuteries ou fromages consomm&eacute;s quotidiennement, sucres raffin&eacute;s, sodas ou jus industriels r&eacute;guliers. Ces aliments sont parmi les premiers producteurs d&apos;acides organiques dans l&apos;organisme.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q13">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-13"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">13</span><span class="q-title">Peu de l&eacute;gumes et fruits frais au quotidien</span></div>
+      <div class="q-detail">Moins de 5 portions de v&eacute;g&eacute;taux par jour, alimentation pauvre en chlorophylle et en min&eacute;raux alcalinisants (potassium, magn&eacute;sium, calcium). Les l&eacute;gumes verts sont les premiers tampons naturels de l&apos;acidit&eacute; tissulaire.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label">Stress &amp; mode de vie</div>
+
+<div class="question-card" id="q14">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-14"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">14</span><span class="q-title">Stress chronique ou rythme de vie intense</span></div>
+      <div class="q-detail">Stress professionnel ou personnel soutenu, surcharge mentale chronique ou manque de sommeil r&eacute;p&eacute;t&eacute;. Le cortisol produit en exc&egrave;s acidifie le milieu int&eacute;rieur et &eacute;puise les r&eacute;serves min&eacute;rales tampon.</div>
+    </div>
+  </div>
+</div>
+
+<div class="question-card" id="q15">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-15"></div>
+    <div class="q-content">
+      <div class="q-num-title"><span class="q-num">15</span><span class="q-title">Activit&eacute; physique insuffisante ou excessive</span></div>
+      <div class="q-detail">Moins de 2 s&eacute;ances par semaine (insuffisance d&apos;&eacute;limination des acides par la ventilation et la transpiration) OU sport intensif sans r&eacute;cup&eacute;ration ad&eacute;quate (surproduction d&apos;acide lactique).</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-label" style="color:#8a6b10;">Bilan biologique (si disponible)</div>
+
+<div class="question-card" id="q16">
+  <div class="q-row">
+    <div class="q-checkbox" id="cb-16"></div>
+    <div class="q-content">
+      <div class="q-tag optional">Sur analyse de sang r&eacute;cente</div>
+      <div class="q-num-title"><span class="q-num">16</span><span class="q-title">Carences min&eacute;rales malgr&eacute; une alimentation correcte</span></div>
+      <div class="q-detail">Magn&eacute;sium bas, ferritine basse malgr&eacute; suppl&eacute;mentation, calcium ou zinc insuffisants. L&apos;organisme puise dans ses r&eacute;serves osseuses et tissulaires pour neutraliser les acides &mdash; indicateur objectif d&apos;un terrain acide chronique.</div>
+    </div>
+  </div>
+</div>
+
+<div class="result-wrap">
+  <div class="result-card">
+    <div class="result-top">
+      <div>
+        <div class="result-label-small">Signaux positifs</div>
+        <div class="result-score-big"><span id="score-num">0</span><span class="result-score-total"> / 16</span></div>
+      </div>
+      <div class="result-level-badge level-0" id="level-badge">En attente</div>
+    </div>
+    <div class="result-bar-track"><div class="result-bar-fill" id="score-bar"></div></div>
+    <div class="result-msg" id="result-msg">S&eacute;lectionnez les affirmations qui vous correspondent pour obtenir votre interpr&eacute;tation personnalis&eacute;e.</div>
+    <div class="actions-row">
+      <button class="btn btn-ghost" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimer
+      </button>
+      <button class="btn btn-ghost" id="btn-share">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Partager
+      </button>
+      <button class="btn btn-gold" id="btn-send">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Envoyer mes r&eacute;sultats
+      </button>
+    </div>
+  </div>
+
+  <div class="rdv-card" id="rdv-card" style="display:none;">
+    <div class="rdv-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+    <div>
+      <div class="rdv-title">Consulter Laetitia Connan</div>
+      <div class="rdv-text" id="rdv-text">Votre profil m&eacute;rite une approche naturopathique personnalis&eacute;e.</div>
+      <a href="https://liberlo.com/profil/laetitia-connan/?rwg_token=AFd1xnEee8YKQMD9j5BoEyWiernd8u67mTB1FIbKgjoXG7gYRmbjEsgjOGFhZhMZhj41ImFWXeioSgpRc_nVOye4tPv8LXXMqw%3D%3D" target="_blank" class="rdv-link">
+        Prendre rendez-vous
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <button class="btn-reset-outer" id="btn-reset">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>
+    R&eacute;initialiser le questionnaire
+  </button>
+</div>
+
+<div class="disclaimer">
+  <strong>Avertissement :</strong> Ce questionnaire est un outil p&eacute;dagogique d&apos;orientation naturopathique. Il ne constitue pas un diagnostic m&eacute;dical. Toute symptomatologie persistante doit faire l&apos;objet d&apos;une consultation m&eacute;dicale. Les compl&eacute;ments alimentaires de la gamme S&amp;You ne se substituent pas &agrave; un traitement m&eacute;dicamenteux prescrit.
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand">Essencielement Naturopathie</div>
+  <div class="footer-text">Laetitia Connan &middot; Naturopathe certifi&eacute;e</div>
+</footer>
+
+<script>
+(function() {
+  var selected = {};
+
+  function initCards() {
+    var cards = document.querySelectorAll('.question-card');
+    for (var i = 0; i < cards.length; i++) {
+      (function(card, num) {
+        card.addEventListener('click', function() {
+          if (selected[num]) {
+            delete selected[num];
+            card.classList.remove('selected');
+          } else {
+            selected[num] = true;
+            card.classList.add('selected');
+          }
+          updateResult();
+        });
+      })(cards[i], i + 1);
+    }
+  }
+
+  function countSelected() {
+    return Object.keys(selected).length;
+  }
+
+  function updateResult() {
+    var count = countSelected();
+    var pct = Math.round((count / 16) * 100);
+
+    document.getElementById('score-num').textContent = count;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('score-bar').style.width = pct + '%';
+
+    var badge = document.getElementById('level-badge');
+    var msg = document.getElementById('result-msg');
+    var bar = document.getElementById('score-bar');
+    var rdv = document.getElementById('rdv-card');
+    var rdvText = document.getElementById('rdv-text');
+
+    badge.className = 'result-level-badge';
+
+    if (count === 0) {
+      badge.classList.add('level-0');
+      badge.textContent = 'En attente';
+      bar.style.background = 'rgba(255,255,255,0.2)';
+      msg.textContent = 'Selectionnez les affirmations qui vous correspondent pour obtenir votre interpretation personnalisee.';
+      rdv.style.display = 'none';
+    } else if (count <= 3) {
+      badge.classList.add('level-1');
+      badge.textContent = 'Terrain equilibre';
+      bar.style.background = '#5DCAA5';
+      msg.textContent = 'Peu de signaux detectes. Votre terrain semble globalement bien equilbre. Une hygiene de vie preventive et une cure saisonniere de phycocyanine peuvent maintenir cet equilibre.';
+      rdv.style.display = 'none';
+    } else if (count <= 6) {
+      badge.classList.add('level-2');
+      badge.textContent = 'Legere acidite';
+      bar.style.background = '#e8c96a';
+      msg.textContent = 'Quelques signaux concordants. Une tendance acide moderee est presente. Une approche nutritionnelle preventive et un soutien en complements alimentaires cibles sont pertinents.';
+      rdv.style.display = 'flex';
+      rdvText.textContent = 'Ce profil beneficierait d un bilan naturopathique pour identifier les principales sources d acidification et mettre en place un protocole de terrain adapte.';
+    } else if (count <= 10) {
+      badge.classList.add('level-3');
+      badge.textContent = 'Terrain acide';
+      bar.style.background = '#EF9F27';
+      msg.textContent = 'Plusieurs systemes sont sollicites. Un terrain acide marque est probable. Une prise en charge naturopathique structuree est recommandee : reequilibrage alimentaire, drainage des emonctoirеs et supplementation ciblee.';
+      rdv.style.display = 'flex';
+      rdvText.textContent = 'Ce niveau de signaux merite une approche personnalisee. Laetitia Connan peut vous accompagner dans un protocole de regulation du terrain : alimentation alcalinisante, phycocyanine, CURCU 8 Q10 et omega 3.';
+    } else {
+      badge.classList.add('level-4');
+      badge.textContent = 'Acidite profonde';
+      bar.style.background = '#F09595';
+      msg.textContent = 'De nombreux signaux convergent. Ce profil evoque une acidose tissulaire chronique profonde affectant plusieurs systemes. Une consultation medicale et naturopathique est fortement conseillee.';
+      rdv.style.display = 'flex';
+      rdvText.textContent = 'Votre profil appelle une prise en charge globale et urgente. Laetitia Connan vous propose un bilan complet integrant l analyse de votre terrain, de vos carences minerales et un protocole de regulation adapte.';
+    }
+  }
+
+  function sendResults() {
+    var count = countSelected();
+    var labels = {
+      1:'Fatigue persistante au reveil',
+      2:'Coups de fatigue dans l apres-midi',
+      3:'Courbatures spontanees ou douleurs musculaires',
+      4:'Raideurs articulaires, surtout le matin',
+      5:'Brulures d estomac ou reflux acides',
+      6:'Ballonnements, gaz et transit irregulier',
+      7:'Maux de tete recurrents ou migraines',
+      8:'Irritabilite, anxiete ou hypersensibilite au stress',
+      9:'Peau terne, seche ou manifestations cutanees',
+      10:'Ongles cassants, cheveux ternes ou chute',
+      11:'Gonflements, retention d eau ou jambes lourdes',
+      12:'Consommation elevee de proteines animales et sucres',
+      13:'Peu de legumes et fruits frais au quotidien',
+      14:'Stress chronique ou rythme de vie intense',
+      15:'Activite physique insuffisante ou excessive',
+      16:'Carences minerales malgre une alimentation correcte'
+    };
+    var levels = ['','Terrain equilibre','Terrain equilibre','Legere acidite','Legere acidite','Terrain acide','Terrain acide','Terrain acide','Terrain acide','Acidite profonde','Acidite profonde','Acidite profonde','Acidite profonde','Acidite profonde','Acidite profonde','Acidite profonde','Acidite profonde'];
+    var niveau = count === 0 ? 'Aucune reponse' : levels[count];
+    var positives = '';
+    var keys = Object.keys(selected).sort(function(a,b){return Number(a)-Number(b);});
+    if (keys.length > 0) {
+      for (var i = 0; i < keys.length; i++) {
+        positives += '  oui Q' + keys[i] + ' - ' + labels[Number(keys[i])] + '\r\n';
+      }
+    } else {
+      positives = '  Aucune reponse positive.\r\n';
+    }
+    var subj = encodeURIComponent('Resultats questionnaire acidite tissulaire - ' + count + '/16 signaux');
+    var bod = encodeURIComponent(
+      'Bonjour Laetitia,\r\n\r\n' +
+      'Voici mes resultats au questionnaire Acidite Tissulaire :\r\n\r\n' +
+      'Score : ' + count + ' / 16\r\n' +
+      'Niveau : ' + niveau + '\r\n\r\n' +
+      'Questions cochees :\r\n' + positives +
+      '\r\nJe souhaiterais en discuter avec vous.\r\n\r\nCordialement,'
+    );
+    var em = 'laetitia.connan' + String.fromCharCode(64) + 'ecomail.fr';
+    window.location.href = 'mailto:' + em + '?subject=' + subj + '&body=' + bod;
+  }
+
+  function shareResult() {
+    var count = countSelected();
+    var text = 'J ai complete le questionnaire Acidite Tissulaire d Essencielement Naturopathie et obtenu ' + count + ' signaux positifs sur 16.';
+    if (navigator.share) {
+      navigator.share({title:'Mon bilan acidite tissulaire',text:text,url:window.location.href});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(function(){alert('Lien copie !');});
+    }
+  }
+
+  function resetAll() {
+    selected = {};
+    var cards = document.querySelectorAll('.question-card');
+    for (var i = 0; i < cards.length; i++) { cards[i].classList.remove('selected'); }
+    document.getElementById('progress-fill').style.width = '0%';
+    updateResult();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    initCards();
+    document.getElementById('btn-send').addEventListener('click', sendResults);
+    document.getElementById('btn-share').addEventListener('click', shareResult);
+    document.getElementById('btn-reset').addEventListener('click', resetAll);
+  });
+})();
+</script>
+</body>
+</html>
